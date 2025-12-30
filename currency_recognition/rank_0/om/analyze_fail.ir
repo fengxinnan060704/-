@@ -1,0 +1,1127 @@
+# 1.This file shows the parsed IR info when graph evaluating failed to help find the problem.
+# 2.You can search the last `------------------------>` to the node which is inferred failed.
+# 3.Refer to https://www.mindspore.cn/search?inputValue=analyze_fail.ir to get more instructions.
+# ===============================================================================
+
+subgraph attr:
+training : 1
+auto_parallel_finish_pre_action : 1
+check_set_strategy_valid_once_only : 1
+subgraph instance: 1_construct.Default.21 : 0000021D18EDAAD0
+# In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:390/    def construct(self, *inputs):/
+subgraph @1_construct.Default.21(%para1_inputs0, %para2_inputs1, %para3_conv1.weight, %para4_conv2.weight, %para5_fc1.weight, %para6_fc1.bias, %para7_fc2.weight, %para8_fc2.bias, %para9_moments.conv1.weight, %para10_moments.conv2.weight, %para11_moments.fc1.weight, %para12_moments.fc1.bias, %para13_moments.fc2.weight, %para14_moments.fc2.bias, %para15_momentum, %para16_learning_rate, %para17_global_step) {
+  %1(loss) = call @3_construct.WithLossCell.33(%para1_inputs0, %para2_inputs1, UMonad[U], IOMonad[IO])
+      : (<Tensor[Float32], (8, 3, 224, 224)>, <Tensor[Int32], (8)>, <UMonad, NoShape>, <IOMonad, NoShape>) -> (<Tuple[Tensor[Float32],Func], TupleShape((), NoShape)>)
+      #scope: (Default)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:391/        loss = self.network(*inputs)/
+  %2([CNode]34) = TupleGetItem(%1, I64(0))
+      : (<Tuple[Tensor[Float32],Func], TupleShape((), NoShape)>, <Int64, NoShape>) -> (<Tensor[Float32], ()>)
+      #scope: (Default)
+  %3(grads) = call @3_construct.WithLossCell.33(%para1_inputs0, %para2_inputs1, UMonad[U], IOMonad[IO])
+      : (<Tensor[Float32], (8, 3, 224, 224)>, <Tensor[Int32], (8)>, <UMonad, NoShape>, <IOMonad, NoShape>) -> (<Tuple[Tensor[Float32],Func], TupleShape((), NoShape)>)
+      #scope: (Default)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:393/        grads = self.grad(self.network, self.weights)(*inputs, sens)/
+  %4(grads) = TupleGetItem(%3, I64(1))
+      : (<Tuple[Tensor[Float32],Func], TupleShape((), NoShape)>, <Int64, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:393/        grads = self.grad(self.network, self.weights)(*inputs, sens)/
+
+#------------------------> 0
+  %5(grads) = %4(Tensor(43)[])
+      : (<Tensor[Float32], ()>) -> (<null>)
+      #scope: (Default)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:393/        grads = self.grad(self.network, self.weights)(*inputs, sens)/
+  %6(grads) = TupleGetItem(%5, I64(0))
+      : (<null>, <null>) -> (<null>)
+      #scope: (Default)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:393/        grads = self.grad(self.network, self.weights)(*inputs, sens)/
+  %7(grads) = RefToEmbed(%para3_conv1.weight)
+      : (<Ref[Tensor[Float32]], (16, 3, 3, 3)>) -> (<null>)
+      #scope: (Default)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:393/        grads = self.grad(self.network, self.weights)(*inputs, sens)/
+  %8([CNode]35) = UpdateState(UMonad[U], %3)
+      : (<UMonad, NoShape>, <Tuple[Tensor[Float32],Func], TupleShape((), NoShape)>) -> (<null>)
+      #scope: (Default)
+  %9([CNode]36) = Load(%para3_conv1.weight, %8)
+      : (<Ref[Tensor[Float32]], (16, 3, 3, 3)>, <null>) -> (<null>)
+      #scope: (Default)
+  %10(grads) = ZerosLike[input_names=["x"], output_names=["y"]](%9)
+      : (<null>) -> (<null>)
+      #scope: (Default)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:393/        grads = self.grad(self.network, self.weights)(*inputs, sens)/
+  %11(grads) = EnvironGet(%6, %7, %10)
+      : (<null>, <null>, <null>) -> (<null>)
+      #scope: (Default)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:393/        grads = self.grad(self.network, self.weights)(*inputs, sens)/
+  %12(grads) = RefToEmbed(%para4_conv2.weight)
+      : (<Ref[Tensor[Float32]], (32, 16, 3, 3)>) -> (<null>)
+      #scope: (Default)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:393/        grads = self.grad(self.network, self.weights)(*inputs, sens)/
+  %13([CNode]37) = Load(%para4_conv2.weight, %8)
+      : (<Ref[Tensor[Float32]], (32, 16, 3, 3)>, <null>) -> (<null>)
+      #scope: (Default)
+  %14(grads) = ZerosLike[input_names=["x"], output_names=["y"]](%13)
+      : (<null>) -> (<null>)
+      #scope: (Default)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:393/        grads = self.grad(self.network, self.weights)(*inputs, sens)/
+  %15(grads) = EnvironGet(%6, %12, %14)
+      : (<null>, <null>, <null>) -> (<null>)
+      #scope: (Default)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:393/        grads = self.grad(self.network, self.weights)(*inputs, sens)/
+  %16(grads) = RefToEmbed(%para5_fc1.weight)
+      : (<Ref[Tensor[Float32]], (128, 100352)>) -> (<null>)
+      #scope: (Default)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:393/        grads = self.grad(self.network, self.weights)(*inputs, sens)/
+  %17([CNode]38) = Load(%para5_fc1.weight, %8)
+      : (<Ref[Tensor[Float32]], (128, 100352)>, <null>) -> (<null>)
+      #scope: (Default)
+  %18(grads) = ZerosLike[input_names=["x"], output_names=["y"]](%17)
+      : (<null>) -> (<null>)
+      #scope: (Default)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:393/        grads = self.grad(self.network, self.weights)(*inputs, sens)/
+  %19(grads) = EnvironGet(%6, %16, %18)
+      : (<null>, <null>, <null>) -> (<null>)
+      #scope: (Default)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:393/        grads = self.grad(self.network, self.weights)(*inputs, sens)/
+  %20(grads) = RefToEmbed(%para6_fc1.bias)
+      : (<Ref[Tensor[Float32]], (128)>) -> (<null>)
+      #scope: (Default)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:393/        grads = self.grad(self.network, self.weights)(*inputs, sens)/
+  %21([CNode]39) = Load(%para6_fc1.bias, %8)
+      : (<Ref[Tensor[Float32]], (128)>, <null>) -> (<null>)
+      #scope: (Default)
+  %22(grads) = ZerosLike[input_names=["x"], output_names=["y"]](%21)
+      : (<null>) -> (<null>)
+      #scope: (Default)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:393/        grads = self.grad(self.network, self.weights)(*inputs, sens)/
+  %23(grads) = EnvironGet(%6, %20, %22)
+      : (<null>, <null>, <null>) -> (<null>)
+      #scope: (Default)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:393/        grads = self.grad(self.network, self.weights)(*inputs, sens)/
+  %24(grads) = RefToEmbed(%para7_fc2.weight)
+      : (<Ref[Tensor[Float32]], (5, 128)>) -> (<null>)
+      #scope: (Default)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:393/        grads = self.grad(self.network, self.weights)(*inputs, sens)/
+  %25([CNode]40) = Load(%para7_fc2.weight, %8)
+      : (<Ref[Tensor[Float32]], (5, 128)>, <null>) -> (<null>)
+      #scope: (Default)
+  %26(grads) = ZerosLike[input_names=["x"], output_names=["y"]](%25)
+      : (<null>) -> (<null>)
+      #scope: (Default)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:393/        grads = self.grad(self.network, self.weights)(*inputs, sens)/
+  %27(grads) = EnvironGet(%6, %24, %26)
+      : (<null>, <null>, <null>) -> (<null>)
+      #scope: (Default)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:393/        grads = self.grad(self.network, self.weights)(*inputs, sens)/
+  %28(grads) = RefToEmbed(%para8_fc2.bias)
+      : (<Ref[Tensor[Float32]], (5)>) -> (<null>)
+      #scope: (Default)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:393/        grads = self.grad(self.network, self.weights)(*inputs, sens)/
+  %29([CNode]41) = Load(%para8_fc2.bias, %8)
+      : (<Ref[Tensor[Float32]], (5)>, <null>) -> (<null>)
+      #scope: (Default)
+  %30(grads) = ZerosLike[input_names=["x"], output_names=["y"]](%29)
+      : (<null>) -> (<null>)
+      #scope: (Default)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:393/        grads = self.grad(self.network, self.weights)(*inputs, sens)/
+  %31(grads) = EnvironGet(%6, %28, %30)
+      : (<null>, <null>, <null>) -> (<null>)
+      #scope: (Default)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:393/        grads = self.grad(self.network, self.weights)(*inputs, sens)/
+  %32(grads) = MakeTuple(%11, %15, %19, %23, %27, %31)
+      : (<null>, <null>, <null>, <null>, <null>, <null>) -> (<null>)
+      #scope: (Default)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:393/        grads = self.grad(self.network, self.weights)(*inputs, sens)/
+  %33([CNode]42) = MakeTuple(%25, %17, %9, %13, %21, %29)
+      : (<null>, <null>, <null>, <null>, <null>, <null>) -> (<null>)
+      #scope: (Default)
+  %34([CNode]43) = UpdateState(%8, %33)
+      : (<null>, <null>) -> (<null>)
+      #scope: (Default)
+  %35(grads) = Depend[side_effect_propagate=I64(1)](%32, %34)
+      : (<null>, <null>) -> (<null>)
+      #scope: (Default)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:393/        grads = self.grad(self.network, self.weights)(*inputs, sens)/
+  %36([CNode]44) = UpdateState(UMonad[U], %35)
+      : (<UMonad, NoShape>, <null>) -> (<null>)
+      #scope: (Default)
+  %37([CNode]45) = ApplyMomentum[use_nesterov=Bool(0), use_locking=Bool(0), gradient_scale=F32(1), input_names=["variable", "accumulation", "learning_rate", "gradient", "momentum"], output_names=["output"], side_effect_mem=Bool(1)](%para8_fc2.bias, %para14_moments.fc2.bias, %para16_learning_rate, %31, %para15_momentum, %36)
+      : (<Ref[Tensor[Float32]], (5)>, <Ref[Tensor[Float32]], (5)>, <Ref[Tensor[Float32]], ()>, <null>, <Ref[Tensor[Float32]], ()>, <null>) -> (<null>)
+      #scope: (Default/optimizer-Momentum)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\optim\momentum.py:237/                success = self.hyper_map_reverse(F.partial(_momentum_opt, self.opt, self.momentum, lr),/
+  %38([CNode]46) = UpdateState(%36, %37)
+      : (<null>, <null>) -> (<null>)
+      #scope: (Default/optimizer-Momentum)
+  %39([CNode]45) = ApplyMomentum[use_nesterov=Bool(0), use_locking=Bool(0), gradient_scale=F32(1), input_names=["variable", "accumulation", "learning_rate", "gradient", "momentum"], output_names=["output"], side_effect_mem=Bool(1)](%para7_fc2.weight, %para13_moments.fc2.weight, %para16_learning_rate, %27, %para15_momentum, %38)
+      : (<Ref[Tensor[Float32]], (5, 128)>, <Ref[Tensor[Float32]], (5, 128)>, <Ref[Tensor[Float32]], ()>, <null>, <Ref[Tensor[Float32]], ()>, <null>) -> (<null>)
+      #scope: (Default/optimizer-Momentum)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\optim\momentum.py:237/                success = self.hyper_map_reverse(F.partial(_momentum_opt, self.opt, self.momentum, lr),/
+  %40([CNode]47) = UpdateState(%38, %39)
+      : (<null>, <null>) -> (<null>)
+      #scope: (Default/optimizer-Momentum)
+  %41([CNode]45) = ApplyMomentum[use_nesterov=Bool(0), use_locking=Bool(0), gradient_scale=F32(1), input_names=["variable", "accumulation", "learning_rate", "gradient", "momentum"], output_names=["output"], side_effect_mem=Bool(1)](%para6_fc1.bias, %para12_moments.fc1.bias, %para16_learning_rate, %23, %para15_momentum, %40)
+      : (<Ref[Tensor[Float32]], (128)>, <Ref[Tensor[Float32]], (128)>, <Ref[Tensor[Float32]], ()>, <null>, <Ref[Tensor[Float32]], ()>, <null>) -> (<null>)
+      #scope: (Default/optimizer-Momentum)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\optim\momentum.py:237/                success = self.hyper_map_reverse(F.partial(_momentum_opt, self.opt, self.momentum, lr),/
+  %42([CNode]48) = UpdateState(%40, %41)
+      : (<null>, <null>) -> (<null>)
+      #scope: (Default/optimizer-Momentum)
+  %43([CNode]45) = ApplyMomentum[use_nesterov=Bool(0), use_locking=Bool(0), gradient_scale=F32(1), input_names=["variable", "accumulation", "learning_rate", "gradient", "momentum"], output_names=["output"], side_effect_mem=Bool(1)](%para5_fc1.weight, %para11_moments.fc1.weight, %para16_learning_rate, %19, %para15_momentum, %42)
+      : (<Ref[Tensor[Float32]], (128, 100352)>, <Ref[Tensor[Float32]], (128, 100352)>, <Ref[Tensor[Float32]], ()>, <null>, <Ref[Tensor[Float32]], ()>, <null>) -> (<null>)
+      #scope: (Default/optimizer-Momentum)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\optim\momentum.py:237/                success = self.hyper_map_reverse(F.partial(_momentum_opt, self.opt, self.momentum, lr),/
+  %44([CNode]49) = UpdateState(%42, %43)
+      : (<null>, <null>) -> (<null>)
+      #scope: (Default/optimizer-Momentum)
+  %45([CNode]45) = ApplyMomentum[use_nesterov=Bool(0), use_locking=Bool(0), gradient_scale=F32(1), input_names=["variable", "accumulation", "learning_rate", "gradient", "momentum"], output_names=["output"], side_effect_mem=Bool(1)](%para4_conv2.weight, %para10_moments.conv2.weight, %para16_learning_rate, %15, %para15_momentum, %44)
+      : (<Ref[Tensor[Float32]], (32, 16, 3, 3)>, <Ref[Tensor[Float32]], (32, 16, 3, 3)>, <Ref[Tensor[Float32]], ()>, <null>, <Ref[Tensor[Float32]], ()>, <null>) -> (<null>)
+      #scope: (Default/optimizer-Momentum)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\optim\momentum.py:237/                success = self.hyper_map_reverse(F.partial(_momentum_opt, self.opt, self.momentum, lr),/
+  %46([CNode]50) = UpdateState(%44, %45)
+      : (<null>, <null>) -> (<null>)
+      #scope: (Default/optimizer-Momentum)
+  %47([CNode]45) = ApplyMomentum[use_nesterov=Bool(0), use_locking=Bool(0), gradient_scale=F32(1), input_names=["variable", "accumulation", "learning_rate", "gradient", "momentum"], output_names=["output"], side_effect_mem=Bool(1)](%para3_conv1.weight, %para9_moments.conv1.weight, %para16_learning_rate, %11, %para15_momentum, %46)
+      : (<Ref[Tensor[Float32]], (16, 3, 3, 3)>, <Ref[Tensor[Float32]], (16, 3, 3, 3)>, <Ref[Tensor[Float32]], ()>, <null>, <Ref[Tensor[Float32]], ()>, <null>) -> (<null>)
+      #scope: (Default/optimizer-Momentum)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\optim\momentum.py:237/                success = self.hyper_map_reverse(F.partial(_momentum_opt, self.opt, self.momentum, lr),/
+  %48([CNode]45) = Depend[side_effect_propagate=I64(1)](Bool(1), %47)
+      : (<null>, <null>) -> (<null>)
+      #scope: (Default/optimizer-Momentum)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\optim\momentum.py:237/                success = self.hyper_map_reverse(F.partial(_momentum_opt, self.opt, self.momentum, lr),/
+  %49([CNode]45) = Depend[side_effect_propagate=I64(1)](Bool(1), %45)
+      : (<null>, <null>) -> (<null>)
+      #scope: (Default/optimizer-Momentum)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\optim\momentum.py:237/                success = self.hyper_map_reverse(F.partial(_momentum_opt, self.opt, self.momentum, lr),/
+  %50([CNode]45) = Depend[side_effect_propagate=I64(1)](Bool(1), %43)
+      : (<null>, <null>) -> (<null>)
+      #scope: (Default/optimizer-Momentum)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\optim\momentum.py:237/                success = self.hyper_map_reverse(F.partial(_momentum_opt, self.opt, self.momentum, lr),/
+  %51([CNode]45) = Depend[side_effect_propagate=I64(1)](Bool(1), %41)
+      : (<null>, <null>) -> (<null>)
+      #scope: (Default/optimizer-Momentum)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\optim\momentum.py:237/                success = self.hyper_map_reverse(F.partial(_momentum_opt, self.opt, self.momentum, lr),/
+  %52([CNode]45) = Depend[side_effect_propagate=I64(1)](Bool(1), %39)
+      : (<null>, <null>) -> (<null>)
+      #scope: (Default/optimizer-Momentum)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\optim\momentum.py:237/                success = self.hyper_map_reverse(F.partial(_momentum_opt, self.opt, self.momentum, lr),/
+  %53([CNode]45) = Depend[side_effect_propagate=I64(1)](Bool(1), %37)
+      : (<null>, <null>) -> (<null>)
+      #scope: (Default/optimizer-Momentum)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\optim\momentum.py:237/                success = self.hyper_map_reverse(F.partial(_momentum_opt, self.opt, self.momentum, lr),/
+  %54([CNode]45) = MakeTuple(%48, %49, %50, %51, %52, %53)
+      : (<null>, <null>, <null>, <null>, <null>, <null>) -> (<null>)
+      #scope: (Default/optimizer-Momentum)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\optim\momentum.py:237/                success = self.hyper_map_reverse(F.partial(_momentum_opt, self.opt, self.momentum, lr),/
+  %55(loss) = Depend[side_effect_propagate=I64(1)](%2, %54)
+      : (<Tensor[Float32], ()>, <null>) -> (<null>)
+      #scope: (Default)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:395/        loss = F.depend(loss, self.optimizer(grads))/
+  %56([CNode]51) = UpdateState(%46, %47)
+      : (<null>, <null>) -> (<null>)
+      #scope: (Default/optimizer-Momentum)
+  %57(loss) = Depend[side_effect_propagate=I64(1)](%55, %56)
+      : (<null>, <null>) -> (<null>)
+      #scope: (Default)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:395/        loss = F.depend(loss, self.optimizer(grads))/
+  %58([CNode]52) = UpdateState(IOMonad[IO], %3)
+      : (<IOMonad, NoShape>, <Tuple[Tensor[Float32],Func], TupleShape((), NoShape)>) -> (<null>)
+      #scope: (Default)
+  %59(loss) = Depend[side_effect_propagate=I64(1)](%57, %58)
+      : (<null>, <null>) -> (<null>)
+      #scope: (Default)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:395/        loss = F.depend(loss, self.optimizer(grads))/
+  Return(%59)
+      : (<null>)
+      #scope: (Default)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:396/        return loss/
+}
+
+
+subgraph attr:
+back_prop_entry : 1
+subgraph instance: ?3_construct.WithLossCell.28 : 0000021D19777950
+# In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:118/    def construct(self, data, label):/
+subgraph @?3_construct.WithLossCell.28 parent: [subgraph @3_construct.WithLossCell.33](%para18_) {
+  %1([CNode]53) = EnvironCreate()
+      #scope: (Default)
+  %2([CNode]54) = embed(%para4_conv2.weight)
+      : (<Ref[Tensor[Float32]], (32, 16, 3, 3)>) -> (<Object:SymbolicKey, NoShape>)
+      #scope: (Default)
+  %3([CNode]56) = $(3_construct.WithLossCell.33):call @Load.55(%para4_conv2.weight, %para-1_u)
+      : (<Ref[Tensor[Float32]], (32, 16, 3, 3)>, <UMonad, NoShape>) -> (<Tuple[Tensor[Float32],Func], TupleShape((32, 16, 3, 3), NoShape)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  %4([CNode]57) = $(3_construct.WithLossCell.33):TupleGetItem(%3, I64(1))
+      : (<Tuple[Tensor[Float32],Func], TupleShape((32, 16, 3, 3), NoShape)>, <Int64, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  %5(out) = $(3_construct.WithLossCell.33):MakeTupleGradient-make_tuple_gradient(%para-1_data)
+      : (<Tensor[Float32], (8, 3, 224, 224)>) -> (<Tuple[Tuple[Tensor[Float32]],Func], TupleShape(TupleShape((8, 3, 224, 224)), NoShape)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+      # In file C:\Users\14642\currency_recognition\src\model.py:32/        if x.dtype != np.float32:/
+  %6([CNode]58) = $(3_construct.WithLossCell.33):TupleGetItem(%5, I64(0))
+      : (<Tuple[Tuple[Tensor[Float32]],Func], TupleShape(TupleShape((8, 3, 224, 224)), NoShape)>, <Int64, NoShape>) -> (<Tuple[Tensor[Float32]], TupleShape((8, 3, 224, 224))>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  %7(out) = $(3_construct.WithLossCell.33):call @Print.59("输入数据形状:", (I64(8), I64(3), I64(224), I64(224)), %para-1_io)
+      : (<String, NoShape>, <Tuple[Int64*4], TupleShape(NoShape, NoShape, NoShape, NoShape)>, <IOMonad, NoShape>) -> (<Tuple[Tensor[Int32],Func], TupleShape((1), NoShape)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+      # In file C:\Users\14642\currency_recognition\src\model.py:28/        self.print_op("输入数据形状:", x.shape)/
+  %8([CNode]60) = $(3_construct.WithLossCell.33):TupleGetItem(%7, I64(0))
+      : (<Tuple[Tensor[Int32],Func], TupleShape((1), NoShape)>, <Int64, NoShape>) -> (<Tensor[Int32], (1)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  %9([CNode]62) = $(3_construct.WithLossCell.33):call @UpdateState.61(%para-1_io, %8)
+      : (<IOMonad, NoShape>, <Tensor[Int32], (1)>) -> (<Tuple[IOMonad,Func], TupleShape(NoShape, NoShape)>)
+      #scope: (Default/network-WithLossCell)
+  %10([CNode]63) = $(3_construct.WithLossCell.33):TupleGetItem(%9, I64(0))
+      : (<Tuple[IOMonad,Func], TupleShape(NoShape, NoShape)>, <Int64, NoShape>) -> (<IOMonad, NoShape>)
+      #scope: (Default/network-WithLossCell)
+  %11(out) = $(3_construct.WithLossCell.33):call @Print.64("输入数据类型:", "Float32", %10)
+      : (<String, NoShape>, <String, NoShape>, <IOMonad, NoShape>) -> (<Tuple[Tensor[Int32],Func], TupleShape((1), NoShape)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+      # In file C:\Users\14642\currency_recognition\src\model.py:29/        self.print_op("输入数据类型:", x.dtype)/
+  %12([CNode]65) = $(3_construct.WithLossCell.33):TupleGetItem(%11, I64(0))
+      : (<Tuple[Tensor[Int32],Func], TupleShape((1), NoShape)>, <Int64, NoShape>) -> (<Tensor[Int32], (1)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  %13([CNode]67) = $(3_construct.WithLossCell.33):call @UpdateState.66(%10, %12)
+      : (<IOMonad, NoShape>, <Tensor[Int32], (1)>) -> (<Tuple[IOMonad,Func], TupleShape(NoShape, NoShape)>)
+      #scope: (Default/network-WithLossCell)
+  %14([CNode]68) = $(3_construct.WithLossCell.33):TupleGetItem(%13, I64(0))
+      : (<Tuple[IOMonad,Func], TupleShape(NoShape, NoShape)>, <Int64, NoShape>) -> (<IOMonad, NoShape>)
+      #scope: (Default/network-WithLossCell)
+  %15(out) = $(3_construct.WithLossCell.33):PyExecuteGradient-PyExecuteGradient("x.dtype != np.float32", ("x"), %6, %14)
+      : (<String, NoShape>, <Tuple[String], TupleShape(NoShape)>, <Tuple[Tensor[Float32]], TupleShape((8, 3, 224, 224))>, <IOMonad, NoShape>) -> (<Tuple[Tensor[Float64],Func], TupleShape((-2), NoShape)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+      # In file C:\Users\14642\currency_recognition\src\model.py:32/        if x.dtype != np.float32:/
+  %16([CNode]69) = $(3_construct.WithLossCell.33):TupleGetItem(%15, I64(0))
+      : (<Tuple[Tensor[Float64],Func], TupleShape((-2), NoShape)>, <Int64, NoShape>) -> (<Tensor[Float64], (-2)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  %17(equivout) = $(3_construct.WithLossCell.33):Switch(%16, call @72_construct.CurrencyNet.22, call @76_construct.CurrencyNet.23)
+      : (<Tensor[Float64], (-2)>, <Func, NoShape>, <Func, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+      # In file C:\Users\14642\currency_recognition\src\model.py:32/        if x.dtype != np.float32:/
+  %18(out) = $(3_construct.WithLossCell.33):MakeTuple(%17, call @?Switch.30)
+      : (<Func, NoShape>, <Func, NoShape>) -> (<Tuple[Func*2], TupleShape(NoShape, NoShape)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\ops\_grad\grad_implementations.py:152/def bprop_switch(cond, tb, fb, out, dout):/
+  %19([CNode]70) = $(3_construct.WithLossCell.33):TupleGetItem(%18, I64(0))
+      : (<Tuple[Func*2], TupleShape(NoShape, NoShape)>, <Int64, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  %20(out) = $(3_construct.WithLossCell.33):%19(%para-1_data)
+      : (<Tensor[Float32], (8, 3, 224, 224)>) -> (<Tuple[Tensor[Float32],Func], TupleShape((8, 3, 224, 224), NoShape)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+      # In file C:\Users\14642\currency_recognition\src\model.py:32/        if x.dtype != np.float32:/
+  %21([CNode]71) = $(3_construct.WithLossCell.33):TupleGetItem(%20, I64(0))
+      : (<Tuple[Tensor[Float32],Func], TupleShape((8, 3, 224, 224), NoShape)>, <Int64, NoShape>) -> (<Tensor[Float32], (8, 3, 224, 224)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  %22([CNode]73) = $(3_construct.WithLossCell.33):call @Load.72(%para3_conv1.weight, %para-1_u)
+      : (<Ref[Tensor[Float32]], (16, 3, 3, 3)>, <UMonad, NoShape>) -> (<Tuple[Tensor[Float32],Func], TupleShape((16, 3, 3, 3), NoShape)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  %23([CNode]74) = $(3_construct.WithLossCell.33):TupleGetItem(%22, I64(0))
+      : (<Tuple[Tensor[Float32],Func], TupleShape((16, 3, 3, 3), NoShape)>, <Int64, NoShape>) -> (<Tensor[Float32], (16, 3, 3, 3)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  %24(out) = $(3_construct.WithLossCell.33):call @Conv2D.75(%21, %23)
+      : (<Tensor[Float32], (8, 3, 224, 224)>, <Tensor[Float32], (16, 3, 3, 3)>) -> (<Tuple[Tensor[Float32],Func], TupleShape((8, 16, 224, 224), NoShape)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/conv1-Conv2d)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\layer\conv.py:313/        output = self.conv2d(x, self.weight)/
+  %25([CNode]76) = $(3_construct.WithLossCell.33):TupleGetItem(%24, I64(0))
+      : (<Tuple[Tensor[Float32],Func], TupleShape((8, 16, 224, 224), NoShape)>, <Int64, NoShape>) -> (<Tensor[Float32], (8, 16, 224, 224)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/conv1-Conv2d)
+  %26(out) = $(3_construct.WithLossCell.33):call @ReLU.77(%25)
+      : (<Tensor[Float32], (8, 16, 224, 224)>) -> (<Tuple[Tensor[Float32],Func], TupleShape((8, 16, 224, 224), NoShape)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/relu-ReLU)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\layer\activation.py:406/        return self.relu(x)/
+  %27([CNode]78) = $(3_construct.WithLossCell.33):TupleGetItem(%26, I64(0))
+      : (<Tuple[Tensor[Float32],Func], TupleShape((8, 16, 224, 224), NoShape)>, <Int64, NoShape>) -> (<Tensor[Float32], (8, 16, 224, 224)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/relu-ReLU)
+  %28(out) = $(3_construct.WithLossCell.33):call @MaxPool.79(%27)
+      : (<Tensor[Float32], (8, 16, 224, 224)>) -> (<Tuple[Tensor[Float32],Func], TupleShape((8, 16, 112, 112), NoShape)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/pool-MaxPool2d)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\layer\pooling.py:573/            out = self.max_pool(x)/
+  %29([CNode]80) = $(3_construct.WithLossCell.33):TupleGetItem(%28, I64(0))
+      : (<Tuple[Tensor[Float32],Func], TupleShape((8, 16, 112, 112), NoShape)>, <Int64, NoShape>) -> (<Tensor[Float32], (8, 16, 112, 112)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/pool-MaxPool2d)
+  %30([CNode]81) = $(3_construct.WithLossCell.33):TupleGetItem(%3, I64(0))
+      : (<Tuple[Tensor[Float32],Func], TupleShape((32, 16, 3, 3), NoShape)>, <Int64, NoShape>) -> (<Tensor[Float32], (32, 16, 3, 3)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  %31(out) = $(3_construct.WithLossCell.33):call @Conv2D.82(%29, %30)
+      : (<Tensor[Float32], (8, 16, 112, 112)>, <Tensor[Float32], (32, 16, 3, 3)>) -> (<Tuple[Tensor[Float32],Func], TupleShape((8, 32, 112, 112), NoShape)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/conv2-Conv2d)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\layer\conv.py:313/        output = self.conv2d(x, self.weight)/
+  %32([CNode]83) = $(3_construct.WithLossCell.33):TupleGetItem(%31, I64(1))
+      : (<Tuple[Tensor[Float32],Func], TupleShape((8, 32, 112, 112), NoShape)>, <Int64, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/conv2-Conv2d)
+  %33([CNode]84) = $(3_construct.WithLossCell.33):TupleGetItem(%31, I64(0))
+      : (<Tuple[Tensor[Float32],Func], TupleShape((8, 32, 112, 112), NoShape)>, <Int64, NoShape>) -> (<Tensor[Float32], (8, 32, 112, 112)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/conv2-Conv2d)
+  %34(out) = $(3_construct.WithLossCell.33):call @ReLU.85(%33)
+      : (<Tensor[Float32], (8, 32, 112, 112)>) -> (<Tuple[Tensor[Float32],Func], TupleShape((8, 32, 112, 112), NoShape)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/relu-ReLU)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\layer\activation.py:406/        return self.relu(x)/
+  %35([CNode]86) = $(3_construct.WithLossCell.33):TupleGetItem(%34, I64(1))
+      : (<Tuple[Tensor[Float32],Func], TupleShape((8, 32, 112, 112), NoShape)>, <Int64, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/relu-ReLU)
+  %36([CNode]87) = $(3_construct.WithLossCell.33):TupleGetItem(%34, I64(0))
+      : (<Tuple[Tensor[Float32],Func], TupleShape((8, 32, 112, 112), NoShape)>, <Int64, NoShape>) -> (<Tensor[Float32], (8, 32, 112, 112)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/relu-ReLU)
+  %37(out) = $(3_construct.WithLossCell.33):call @MaxPool.88(%36)
+      : (<Tensor[Float32], (8, 32, 112, 112)>) -> (<Tuple[Tensor[Float32],Func], TupleShape((8, 32, 56, 56), NoShape)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/pool-MaxPool2d)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\layer\pooling.py:573/            out = self.max_pool(x)/
+  %38([CNode]89) = $(3_construct.WithLossCell.33):TupleGetItem(%37, I64(1))
+      : (<Tuple[Tensor[Float32],Func], TupleShape((8, 32, 56, 56), NoShape)>, <Int64, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/pool-MaxPool2d)
+  %39([CNode]90) = $(3_construct.WithLossCell.33):TupleGetItem(%37, I64(0))
+      : (<Tuple[Tensor[Float32],Func], TupleShape((8, 32, 56, 56), NoShape)>, <Int64, NoShape>) -> (<Tensor[Float32], (8, 32, 56, 56)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/pool-MaxPool2d)
+  %40(out) = $(3_construct.WithLossCell.33):call @Flatten.91(%39)
+      : (<Tensor[Float32], (8, 32, 56, 56)>) -> (<Tuple[Tensor[Float32],Func], TupleShape((8, 100352), NoShape)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/flatten-Flatten)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\ops\function\array_func.py:1662/        return _get_cache_prim(P.Flatten)()(input)/
+  %41([CNode]92) = $(3_construct.WithLossCell.33):TupleGetItem(%40, I64(1))
+      : (<Tuple[Tensor[Float32],Func], TupleShape((8, 100352), NoShape)>, <Int64, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/flatten-Flatten)
+  %42([CNode]93) = $(3_construct.WithLossCell.33):TupleGetItem(%40, I64(0))
+      : (<Tuple[Tensor[Float32],Func], TupleShape((8, 100352), NoShape)>, <Int64, NoShape>) -> (<Tensor[Float32], (8, 100352)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/flatten-Flatten)
+  %43([CNode]95) = $(3_construct.WithLossCell.33):call @Load.94(%para5_fc1.weight, %para-1_u)
+      : (<Ref[Tensor[Float32]], (128, 100352)>, <UMonad, NoShape>) -> (<Tuple[Tensor[Float32],Func], TupleShape((128, 100352), NoShape)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  %44([CNode]96) = $(3_construct.WithLossCell.33):TupleGetItem(%43, I64(0))
+      : (<Tuple[Tensor[Float32],Func], TupleShape((128, 100352), NoShape)>, <Int64, NoShape>) -> (<Tensor[Float32], (128, 100352)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  %45(98) = $(3_construct.WithLossCell.33):call @MatMul.97(%42, %44)
+      : (<Tensor[Float32], (8, 100352)>, <Tensor[Float32], (128, 100352)>) -> (<Tuple[Tensor[Float32],Func], TupleShape((8, 128), NoShape)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/fc2-Dense)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\layer\basic.py:595/        x = self.matmul(x, self.weight)/
+  %46([CNode]99) = $(3_construct.WithLossCell.33):TupleGetItem(%45, I64(1))
+      : (<Tuple[Tensor[Float32],Func], TupleShape((8, 128), NoShape)>, <Int64, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/fc2-Dense)
+  %47([CNode]100) = $(3_construct.WithLossCell.33):TupleGetItem(%45, I64(0))
+      : (<Tuple[Tensor[Float32],Func], TupleShape((8, 128), NoShape)>, <Int64, NoShape>) -> (<Tensor[Float32], (8, 128)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/fc2-Dense)
+  %48([CNode]102) = $(3_construct.WithLossCell.33):call @Load.101(%para6_fc1.bias, %para-1_u)
+      : (<Ref[Tensor[Float32]], (128)>, <UMonad, NoShape>) -> (<Tuple[Tensor[Float32],Func], TupleShape((128), NoShape)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/fc2-Dense)
+  %49([CNode]103) = $(3_construct.WithLossCell.33):TupleGetItem(%48, I64(0))
+      : (<Tuple[Tensor[Float32],Func], TupleShape((128), NoShape)>, <Int64, NoShape>) -> (<Tensor[Float32], (128)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/fc2-Dense)
+  %50(98) = $(3_construct.WithLossCell.33):call @BiasAdd.104(%47, %49)
+      : (<Tensor[Float32], (8, 128)>, <Tensor[Float32], (128)>) -> (<Tuple[Tensor[Float32],Func], TupleShape((8, 128), NoShape)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/fc2-Dense)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\layer\basic.py:597/            x = self.bias_add(x, self.bias)/
+  %51([CNode]105) = $(3_construct.WithLossCell.33):TupleGetItem(%50, I64(1))
+      : (<Tuple[Tensor[Float32],Func], TupleShape((8, 128), NoShape)>, <Int64, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/fc2-Dense)
+  %52([CNode]106) = $(3_construct.WithLossCell.33):TupleGetItem(%50, I64(0))
+      : (<Tuple[Tensor[Float32],Func], TupleShape((8, 128), NoShape)>, <Int64, NoShape>) -> (<Tensor[Float32], (8, 128)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/fc2-Dense)
+  %53(out) = $(3_construct.WithLossCell.33):call @ReLU.107(%52)
+      : (<Tensor[Float32], (8, 128)>) -> (<Tuple[Tensor[Float32],Func], TupleShape((8, 128), NoShape)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/relu-ReLU)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\layer\activation.py:406/        return self.relu(x)/
+  %54([CNode]108) = $(3_construct.WithLossCell.33):TupleGetItem(%53, I64(1))
+      : (<Tuple[Tensor[Float32],Func], TupleShape((8, 128), NoShape)>, <Int64, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/relu-ReLU)
+  %55([CNode]109) = $(3_construct.WithLossCell.33):TupleGetItem(%53, I64(0))
+      : (<Tuple[Tensor[Float32],Func], TupleShape((8, 128), NoShape)>, <Int64, NoShape>) -> (<Tensor[Float32], (8, 128)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/relu-ReLU)
+  %56([CNode]111) = $(3_construct.WithLossCell.33):call @Load.110(%para7_fc2.weight, %para-1_u)
+      : (<Ref[Tensor[Float32]], (5, 128)>, <UMonad, NoShape>) -> (<Tuple[Tensor[Float32],Func], TupleShape((5, 128), NoShape)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  %57([CNode]112) = $(3_construct.WithLossCell.33):TupleGetItem(%56, I64(0))
+      : (<Tuple[Tensor[Float32],Func], TupleShape((5, 128), NoShape)>, <Int64, NoShape>) -> (<Tensor[Float32], (5, 128)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  %58(98) = $(3_construct.WithLossCell.33):call @MatMul.113(%55, %57)
+      : (<Tensor[Float32], (8, 128)>, <Tensor[Float32], (5, 128)>) -> (<Tuple[Tensor[Float32],Func], TupleShape((8, 5), NoShape)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/fc2-Dense)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\layer\basic.py:595/        x = self.matmul(x, self.weight)/
+  %59([CNode]114) = $(3_construct.WithLossCell.33):TupleGetItem(%58, I64(1))
+      : (<Tuple[Tensor[Float32],Func], TupleShape((8, 5), NoShape)>, <Int64, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/fc2-Dense)
+  %60([CNode]115) = $(3_construct.WithLossCell.33):TupleGetItem(%58, I64(0))
+      : (<Tuple[Tensor[Float32],Func], TupleShape((8, 5), NoShape)>, <Int64, NoShape>) -> (<Tensor[Float32], (8, 5)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/fc2-Dense)
+  %61([CNode]117) = $(3_construct.WithLossCell.33):call @Load.116(%para8_fc2.bias, %para-1_u)
+      : (<Ref[Tensor[Float32]], (5)>, <UMonad, NoShape>) -> (<Tuple[Tensor[Float32],Func], TupleShape((5), NoShape)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/fc2-Dense)
+  %62([CNode]118) = $(3_construct.WithLossCell.33):TupleGetItem(%61, I64(0))
+      : (<Tuple[Tensor[Float32],Func], TupleShape((5), NoShape)>, <Int64, NoShape>) -> (<Tensor[Float32], (5)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/fc2-Dense)
+  %63(98) = $(3_construct.WithLossCell.33):call @BiasAdd.119(%60, %62)
+      : (<Tensor[Float32], (8, 5)>, <Tensor[Float32], (5)>) -> (<Tuple[Tensor[Float32],Func], TupleShape((8, 5), NoShape)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/fc2-Dense)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\layer\basic.py:597/            x = self.bias_add(x, self.bias)/
+  %64([CNode]120) = $(3_construct.WithLossCell.33):TupleGetItem(%63, I64(1))
+      : (<Tuple[Tensor[Float32],Func], TupleShape((8, 5), NoShape)>, <Int64, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/fc2-Dense)
+  %65([CNode]121) = $(3_construct.WithLossCell.33):TupleGetItem(%63, I64(0))
+      : (<Tuple[Tensor[Float32],Func], TupleShape((8, 5), NoShape)>, <Int64, NoShape>) -> (<Tensor[Float32], (8, 5)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/fc2-Dense)
+  %66([CNode]122) = $(3_construct.WithLossCell.33):MakeTupleGradient-make_tuple_gradient(%57, %44, %23, %30, %49, %62)
+      : (<Tensor[Float32], (5, 128)>, <Tensor[Float32], (128, 100352)>, <Tensor[Float32], (16, 3, 3, 3)>, <Tensor[Float32], (32, 16, 3, 3)>, <Tensor[Float32], (128)>, <Tensor[Float32], (5)>) -> (<Tuple[Tuple[Tensor[Float32]*6],Func], TupleShape(TupleShape((5, 128), (128, 100352), (16, 3, 3, 3), (32, 16, 3, 3), (128), (5)), NoShape)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/fc2-Dense)
+  %67([CNode]123) = $(3_construct.WithLossCell.33):TupleGetItem(%66, I64(0))
+      : (<Tuple[Tuple[Tensor[Float32]*6],Func], TupleShape(TupleShape((5, 128), (128, 100352), (16, 3, 3, 3), (32, 16, 3, 3), (128), (5)), NoShape)>, <Int64, NoShape>) -> (<Tuple[Tensor[Float32]*6], TupleShape((5, 128), (128, 100352), (16, 3, 3, 3), (32, 16, 3, 3), (128), (5))>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/fc2-Dense)
+  %68([CNode]125) = $(3_construct.WithLossCell.33):call @UpdateState.124(%para-1_u, %67)
+      : (<UMonad, NoShape>, <Tuple[Tensor[Float32]*6], TupleShape((5, 128), (128, 100352), (16, 3, 3, 3), (32, 16, 3, 3), (128), (5))>) -> (<Tuple[UMonad,Func], TupleShape(NoShape, NoShape)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/fc2-Dense)
+  %69([CNode]126) = $(3_construct.WithLossCell.33):TupleGetItem(%68, I64(0))
+      : (<Tuple[UMonad,Func], TupleShape(NoShape, NoShape)>, <Int64, NoShape>) -> (<UMonad, NoShape>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/fc2-Dense)
+  %70([CNode]128) = $(3_construct.WithLossCell.33):call @Depend.127(%65, %69)
+      : (<Tensor[Float32], (8, 5)>, <UMonad, NoShape>) -> (<Tuple[Tensor[Float32],Func], TupleShape((8, 5), NoShape)>)
+      #scope: (Default/network-WithLossCell)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:119/        out = self._backbone(data)/
+  %71([CNode]129) = $(3_construct.WithLossCell.33):TupleGetItem(%70, I64(1))
+      : (<Tuple[Tensor[Float32],Func], TupleShape((8, 5), NoShape)>, <Int64, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell)
+  %72([CNode]130) = $(3_construct.WithLossCell.33):TupleGetItem(%70, I64(0))
+      : (<Tuple[Tensor[Float32],Func], TupleShape((8, 5), NoShape)>, <Int64, NoShape>) -> (<Tensor[Float32], (8, 5)>)
+      #scope: (Default/network-WithLossCell)
+  %73([CNode]132) = $(3_construct.WithLossCell.33):call @SparseSoftmaxCrossEntropyWithLogits.131(%72, %para-1_label)
+      : (<Tensor[Float32], (8, 5)>, <Tensor[Int32], (8)>) -> (<Tuple[Tensor[Float32],Func], TupleShape((), NoShape)>)
+      #scope: (Default/network-WithLossCell/_loss_fn-SoftmaxCrossEntropyWithLogits)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\loss\loss.py:747/                x = self.sparse_softmax_cross_entropy(logits, labels)/
+  %74([CNode]133) = $(3_construct.WithLossCell.33):TupleGetItem(%73, I64(1))
+      : (<Tuple[Tensor[Float32],Func], TupleShape((), NoShape)>, <Int64, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-SoftmaxCrossEntropyWithLogits)
+  %75([CNode]134) = $(3_construct.WithLossCell.33):TupleGetItem(%73, I64(0))
+      : (<Tuple[Tensor[Float32],Func], TupleShape((), NoShape)>, <Int64, NoShape>) -> (<Tensor[Float32], ()>)
+      #scope: (Default/network-WithLossCell/_loss_fn-SoftmaxCrossEntropyWithLogits)
+  %76([CNode]136) = $(3_construct.WithLossCell.33):call @UpdateState.135(%para-1_u, %72)
+      : (<UMonad, NoShape>, <Tensor[Float32], (8, 5)>) -> (<Tuple[UMonad,Func], TupleShape(NoShape, NoShape)>)
+      #scope: (Default)
+  %77([CNode]137) = $(3_construct.WithLossCell.33):TupleGetItem(%76, I64(0))
+      : (<Tuple[UMonad,Func], TupleShape(NoShape, NoShape)>, <Int64, NoShape>) -> (<UMonad, NoShape>)
+      #scope: (Default)
+  %78([CNode]132) = $(3_construct.WithLossCell.33):call @Depend.138(%75, %77)
+      : (<Tensor[Float32], ()>, <UMonad, NoShape>) -> (<Tuple[Tensor[Float32],Func], TupleShape((), NoShape)>)
+      #scope: (Default)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:120/        return self._loss_fn(out, label)/
+  %79([CNode]139) = $(3_construct.WithLossCell.33):TupleGetItem(%78, I64(1))
+      : (<Tuple[Tensor[Float32],Func], TupleShape((), NoShape)>, <Int64, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default)
+  %80([CNode]140) = $(3_construct.WithLossCell.33):TupleGetItem(%78, I64(0))
+      : (<Tuple[Tensor[Float32],Func], TupleShape((), NoShape)>, <Int64, NoShape>) -> (<Tensor[Float32], ()>)
+      #scope: (Default)
+  %81([CNode]142) = $(3_construct.WithLossCell.33):call @UpdateState.141(%14, %16)
+      : (<IOMonad, NoShape>, <Tensor[Float64], (-2)>) -> (<Tuple[IOMonad,Func], TupleShape(NoShape, NoShape)>)
+      #scope: (Default/network-WithLossCell)
+  %82([CNode]143) = $(3_construct.WithLossCell.33):TupleGetItem(%81, I64(0))
+      : (<Tuple[IOMonad,Func], TupleShape(NoShape, NoShape)>, <Int64, NoShape>) -> (<IOMonad, NoShape>)
+      #scope: (Default/network-WithLossCell)
+  %83([CNode]132) = $(3_construct.WithLossCell.33):call @Depend.144(%80, %82)
+      : (<Tensor[Float32], ()>, <IOMonad, NoShape>) -> (<Tuple[Tensor[Float32],Func], TupleShape((), NoShape)>)
+      #scope: (Default)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:120/        return self._loss_fn(out, label)/
+  %84([CNode]145) = $(3_construct.WithLossCell.33):TupleGetItem(%83, I64(1))
+      : (<Tuple[Tensor[Float32],Func], TupleShape((), NoShape)>, <Int64, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default)
+  %85([CNode]146) = %84(%para18_[Parameter]29)
+      : (<Tensor[Float32], ()>) -> (<Tuple[Object:EnvType,Tensor[Float32],IOMonad], TupleShape(NoShape, (), NoShape)>)
+      #scope: (Default)
+  %86([CNode]147) = TupleGetItem(%85, I64(1))
+      : (<Tuple[Object:EnvType,Tensor[Float32],IOMonad], TupleShape(NoShape, (), NoShape)>, <Int64, NoShape>) -> (<Tensor[Float32], ()>)
+      #scope: (Default)
+  %87([CNode]148) = RealInner(%86)
+      : (<Tensor[Float32], ()>) -> (<Tensor[Float32], ()>)
+      #scope: (Default)
+  %88([CNode]149) = %79(%87)
+      : (<Tensor[Float32], ()>) -> (<Tuple[Object:EnvType,Tensor[Float32],UMonad], TupleShape(NoShape, (), NoShape)>)
+      #scope: (Default)
+  %89([CNode]150) = TupleGetItem(%88, I64(1))
+      : (<Tuple[Object:EnvType,Tensor[Float32],UMonad], TupleShape(NoShape, (), NoShape)>, <Int64, NoShape>) -> (<Tensor[Float32], ()>)
+      #scope: (Default)
+  %90([CNode]151) = RealInner(%89)
+      : (<Tensor[Float32], ()>) -> (<Tensor[Float32], ()>)
+      #scope: (Default)
+  %91([CNode]152) = %74(%90)
+      : (<Tensor[Float32], ()>) -> (<Tuple[Object:EnvType,Tensor[Float32],Tensor[Int32]], TupleShape(NoShape, (8, 5), (8))>)
+      #scope: (Default/network-WithLossCell/_loss_fn-SoftmaxCrossEntropyWithLogits)
+  %92([CNode]153) = TupleGetItem(%91, I64(1))
+      : (<Tuple[Object:EnvType,Tensor[Float32],Tensor[Int32]], TupleShape(NoShape, (8, 5), (8))>, <Int64, NoShape>) -> (<Tensor[Float32], (8, 5)>)
+      #scope: (Default/network-WithLossCell/_loss_fn-SoftmaxCrossEntropyWithLogits)
+  %93([CNode]154) = RealInner(%92)
+      : (<Tensor[Float32], (8, 5)>) -> (<Tensor[Float32], (8, 5)>)
+      #scope: (Default/network-WithLossCell/_loss_fn-SoftmaxCrossEntropyWithLogits)
+  %94([CNode]155) = %71(%93)
+      : (<Tensor[Float32], (8, 5)>) -> (<Tuple[Object:EnvType,Tensor[Float32],UMonad], TupleShape(NoShape, (8, 5), NoShape)>)
+      #scope: (Default/network-WithLossCell)
+  %95([CNode]156) = TupleGetItem(%94, I64(1))
+      : (<Tuple[Object:EnvType,Tensor[Float32],UMonad], TupleShape(NoShape, (8, 5), NoShape)>, <Int64, NoShape>) -> (<Tensor[Float32], (8, 5)>)
+      #scope: (Default/network-WithLossCell)
+  %96([CNode]157) = RealInner(%95)
+      : (<Tensor[Float32], (8, 5)>) -> (<Tensor[Float32], (8, 5)>)
+      #scope: (Default/network-WithLossCell)
+  %97([CNode]158) = %64(%96)
+      : (<Tensor[Float32], (8, 5)>) -> (<Tuple[Object:EnvType,Tensor[Float32]*2], TupleShape(NoShape, (8, 5), (5))>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/fc2-Dense)
+  %98([CNode]159) = TupleGetItem(%97, I64(1))
+      : (<Tuple[Object:EnvType,Tensor[Float32]*2], TupleShape(NoShape, (8, 5), (5))>, <Int64, NoShape>) -> (<Tensor[Float32], (8, 5)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/fc2-Dense)
+  %99([CNode]160) = RealInner(%98)
+      : (<Tensor[Float32], (8, 5)>) -> (<Tensor[Float32], (8, 5)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/fc2-Dense)
+  %100([CNode]161) = %59(%99)
+      : (<Tensor[Float32], (8, 5)>) -> (<Tuple[Object:EnvType,Tensor[Float32]*2], TupleShape(NoShape, (8, 128), (5, 128))>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/fc2-Dense)
+  %101([CNode]162) = TupleGetItem(%100, I64(1))
+      : (<Tuple[Object:EnvType,Tensor[Float32]*2], TupleShape(NoShape, (8, 128), (5, 128))>, <Int64, NoShape>) -> (<Tensor[Float32], (8, 128)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/fc2-Dense)
+  %102([CNode]163) = RealInner(%101)
+      : (<Tensor[Float32], (8, 128)>) -> (<Tensor[Float32], (8, 128)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/fc2-Dense)
+  %103([CNode]164) = %54(%102)
+      : (<Tensor[Float32], (8, 128)>) -> (<Tuple[Object:EnvType,Tensor[Float32]], TupleShape(NoShape, (8, 128))>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/relu-ReLU)
+  %104([CNode]165) = TupleGetItem(%103, I64(1))
+      : (<Tuple[Object:EnvType,Tensor[Float32]], TupleShape(NoShape, (8, 128))>, <Int64, NoShape>) -> (<Tensor[Float32], (8, 128)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/relu-ReLU)
+  %105([CNode]166) = RealInner(%104)
+      : (<Tensor[Float32], (8, 128)>) -> (<Tensor[Float32], (8, 128)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/relu-ReLU)
+  %106([CNode]167) = %51(%105)
+      : (<Tensor[Float32], (8, 128)>) -> (<Tuple[Object:EnvType,Tensor[Float32]*2], TupleShape(NoShape, (8, 128), (128))>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/fc2-Dense)
+  %107([CNode]168) = TupleGetItem(%106, I64(1))
+      : (<Tuple[Object:EnvType,Tensor[Float32]*2], TupleShape(NoShape, (8, 128), (128))>, <Int64, NoShape>) -> (<Tensor[Float32], (8, 128)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/fc2-Dense)
+  %108([CNode]169) = RealInner(%107)
+      : (<Tensor[Float32], (8, 128)>) -> (<Tensor[Float32], (8, 128)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/fc2-Dense)
+  %109([CNode]170) = %46(%108)
+      : (<Tensor[Float32], (8, 128)>) -> (<Tuple[Object:EnvType,Tensor[Float32]*2], TupleShape(NoShape, (8, 100352), (128, 100352))>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/fc2-Dense)
+  %110([CNode]171) = TupleGetItem(%109, I64(1))
+      : (<Tuple[Object:EnvType,Tensor[Float32]*2], TupleShape(NoShape, (8, 100352), (128, 100352))>, <Int64, NoShape>) -> (<Tensor[Float32], (8, 100352)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/fc2-Dense)
+  %111([CNode]172) = RealInner(%110)
+      : (<Tensor[Float32], (8, 100352)>) -> (<Tensor[Float32], (8, 100352)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/fc2-Dense)
+  %112([CNode]173) = %41(%111)
+      : (<Tensor[Float32], (8, 100352)>) -> (<Tuple[Object:EnvType,Tensor[Float32]], TupleShape(NoShape, (8, 32, 56, 56))>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/flatten-Flatten)
+  %113([CNode]174) = TupleGetItem(%112, I64(1))
+      : (<Tuple[Object:EnvType,Tensor[Float32]], TupleShape(NoShape, (8, 32, 56, 56))>, <Int64, NoShape>) -> (<Tensor[Float32], (8, 32, 56, 56)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/flatten-Flatten)
+  %114([CNode]175) = RealInner(%113)
+      : (<Tensor[Float32], (8, 32, 56, 56)>) -> (<Tensor[Float32], (8, 32, 56, 56)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/flatten-Flatten)
+  %115([CNode]176) = %38(%114)
+      : (<Tensor[Float32], (8, 32, 56, 56)>) -> (<Tuple[Object:EnvType,Tensor[Float32]], TupleShape(NoShape, (8, 32, 112, 112))>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/pool-MaxPool2d)
+  %116([CNode]177) = TupleGetItem(%115, I64(1))
+      : (<Tuple[Object:EnvType,Tensor[Float32]], TupleShape(NoShape, (8, 32, 112, 112))>, <Int64, NoShape>) -> (<Tensor[Float32], (8, 32, 112, 112)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/pool-MaxPool2d)
+  %117([CNode]178) = RealInner(%116)
+      : (<Tensor[Float32], (8, 32, 112, 112)>) -> (<Tensor[Float32], (8, 32, 112, 112)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/pool-MaxPool2d)
+  %118([CNode]179) = %35(%117)
+      : (<Tensor[Float32], (8, 32, 112, 112)>) -> (<Tuple[Object:EnvType,Tensor[Float32]], TupleShape(NoShape, (8, 32, 112, 112))>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/relu-ReLU)
+  %119([CNode]180) = TupleGetItem(%118, I64(1))
+      : (<Tuple[Object:EnvType,Tensor[Float32]], TupleShape(NoShape, (8, 32, 112, 112))>, <Int64, NoShape>) -> (<Tensor[Float32], (8, 32, 112, 112)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/relu-ReLU)
+  %120([CNode]181) = RealInner(%119)
+      : (<Tensor[Float32], (8, 32, 112, 112)>) -> (<Tensor[Float32], (8, 32, 112, 112)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/relu-ReLU)
+  %121([CNode]182) = %32(%120)
+      : (<Tensor[Float32], (8, 32, 112, 112)>) -> (<Tuple[Object:EnvType,Tensor[Float32]*2], TupleShape(NoShape, (8, 16, 112, 112), (32, 16, 3, 3))>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/conv2-Conv2d)
+  %122([CNode]183) = TupleGetItem(%121, I64(2))
+      : (<Tuple[Object:EnvType,Tensor[Float32]*2], TupleShape(NoShape, (8, 16, 112, 112), (32, 16, 3, 3))>, <Int64, NoShape>) -> (<Tensor[Float32], (32, 16, 3, 3)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/conv2-Conv2d)
+  %123([CNode]184) = RealInner(%122)
+      : (<Tensor[Float32], (32, 16, 3, 3)>) -> (<Tensor[Float32], (32, 16, 3, 3)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/conv2-Conv2d)
+  %124([CNode]185) = %4(%123)
+      : (<Tensor[Float32], (32, 16, 3, 3)>) -> (<Tuple[Object:EnvType,Tensor[Float32],UMonad], TupleShape(NoShape, (32, 16, 3, 3), NoShape)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  %125([CNode]186) = TupleGetItem(%124, I64(1))
+      : (<Tuple[Object:EnvType,Tensor[Float32],UMonad], TupleShape(NoShape, (32, 16, 3, 3), NoShape)>, <Int64, NoShape>) -> (<Tensor[Float32], (32, 16, 3, 3)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  %126([CNode]187) = RealInner(%125)
+      : (<Tensor[Float32], (32, 16, 3, 3)>) -> (<Tensor[Float32], (32, 16, 3, 3)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  %127([CNode]188) = EnvironSet(%1, %2, %126)
+      : (<Object:EnvType, NoShape>, <Object:SymbolicKey, NoShape>, <Tensor[Float32], (32, 16, 3, 3)>) -> (<Object:EnvType, NoShape>)
+      #scope: (Default)
+  %128([CNode]189) = embed(%para7_fc2.weight)
+      : (<Ref[Tensor[Float32]], (5, 128)>) -> (<Object:SymbolicKey, NoShape>)
+      #scope: (Default)
+  %129([CNode]190) = $(3_construct.WithLossCell.33):TupleGetItem(%56, I64(1))
+      : (<Tuple[Tensor[Float32],Func], TupleShape((5, 128), NoShape)>, <Int64, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  %130([CNode]191) = TupleGetItem(%100, I64(2))
+      : (<Tuple[Object:EnvType,Tensor[Float32]*2], TupleShape(NoShape, (8, 128), (5, 128))>, <Int64, NoShape>) -> (<Tensor[Float32], (5, 128)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/fc2-Dense)
+  %131([CNode]192) = RealInner(%130)
+      : (<Tensor[Float32], (5, 128)>) -> (<Tensor[Float32], (5, 128)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/fc2-Dense)
+  %132([CNode]193) = %129(%131)
+      : (<Tensor[Float32], (5, 128)>) -> (<Tuple[Object:EnvType,Tensor[Float32],UMonad], TupleShape(NoShape, (5, 128), NoShape)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  %133([CNode]194) = TupleGetItem(%132, I64(1))
+      : (<Tuple[Object:EnvType,Tensor[Float32],UMonad], TupleShape(NoShape, (5, 128), NoShape)>, <Int64, NoShape>) -> (<Tensor[Float32], (5, 128)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  %134([CNode]195) = RealInner(%133)
+      : (<Tensor[Float32], (5, 128)>) -> (<Tensor[Float32], (5, 128)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  %135([CNode]196) = EnvironSet(%127, %128, %134)
+      : (<Object:EnvType, NoShape>, <Object:SymbolicKey, NoShape>, <Tensor[Float32], (5, 128)>) -> (<Object:EnvType, NoShape>)
+      #scope: (Default)
+  %136([CNode]197) = embed(%para3_conv1.weight)
+      : (<Ref[Tensor[Float32]], (16, 3, 3, 3)>) -> (<Object:SymbolicKey, NoShape>)
+      #scope: (Default)
+  %137([CNode]198) = $(3_construct.WithLossCell.33):TupleGetItem(%22, I64(1))
+      : (<Tuple[Tensor[Float32],Func], TupleShape((16, 3, 3, 3), NoShape)>, <Int64, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  %138([CNode]199) = $(3_construct.WithLossCell.33):TupleGetItem(%24, I64(1))
+      : (<Tuple[Tensor[Float32],Func], TupleShape((8, 16, 224, 224), NoShape)>, <Int64, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/conv1-Conv2d)
+  %139([CNode]200) = $(3_construct.WithLossCell.33):TupleGetItem(%26, I64(1))
+      : (<Tuple[Tensor[Float32],Func], TupleShape((8, 16, 224, 224), NoShape)>, <Int64, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/relu-ReLU)
+  %140([CNode]201) = $(3_construct.WithLossCell.33):TupleGetItem(%28, I64(1))
+      : (<Tuple[Tensor[Float32],Func], TupleShape((8, 16, 112, 112), NoShape)>, <Int64, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/pool-MaxPool2d)
+  %141([CNode]202) = TupleGetItem(%121, I64(1))
+      : (<Tuple[Object:EnvType,Tensor[Float32]*2], TupleShape(NoShape, (8, 16, 112, 112), (32, 16, 3, 3))>, <Int64, NoShape>) -> (<Tensor[Float32], (8, 16, 112, 112)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/conv2-Conv2d)
+  %142([CNode]203) = RealInner(%141)
+      : (<Tensor[Float32], (8, 16, 112, 112)>) -> (<Tensor[Float32], (8, 16, 112, 112)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/conv2-Conv2d)
+  %143([CNode]204) = %140(%142)
+      : (<Tensor[Float32], (8, 16, 112, 112)>) -> (<Tuple[Object:EnvType,Tensor[Float32]], TupleShape(NoShape, (8, 16, 224, 224))>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/pool-MaxPool2d)
+  %144([CNode]205) = TupleGetItem(%143, I64(1))
+      : (<Tuple[Object:EnvType,Tensor[Float32]], TupleShape(NoShape, (8, 16, 224, 224))>, <Int64, NoShape>) -> (<Tensor[Float32], (8, 16, 224, 224)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/pool-MaxPool2d)
+  %145([CNode]206) = RealInner(%144)
+      : (<Tensor[Float32], (8, 16, 224, 224)>) -> (<Tensor[Float32], (8, 16, 224, 224)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/pool-MaxPool2d)
+  %146([CNode]207) = %139(%145)
+      : (<Tensor[Float32], (8, 16, 224, 224)>) -> (<Tuple[Object:EnvType,Tensor[Float32]], TupleShape(NoShape, (8, 16, 224, 224))>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/relu-ReLU)
+  %147([CNode]208) = TupleGetItem(%146, I64(1))
+      : (<Tuple[Object:EnvType,Tensor[Float32]], TupleShape(NoShape, (8, 16, 224, 224))>, <Int64, NoShape>) -> (<Tensor[Float32], (8, 16, 224, 224)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/relu-ReLU)
+  %148([CNode]209) = RealInner(%147)
+      : (<Tensor[Float32], (8, 16, 224, 224)>) -> (<Tensor[Float32], (8, 16, 224, 224)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/relu-ReLU)
+  %149([CNode]210) = %138(%148)
+      : (<Tensor[Float32], (8, 16, 224, 224)>) -> (<Tuple[Object:EnvType,Tensor[Float32]*2], TupleShape(NoShape, (8, 3, 224, 224), (16, 3, 3, 3))>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/conv1-Conv2d)
+  %150([CNode]211) = TupleGetItem(%149, I64(2))
+      : (<Tuple[Object:EnvType,Tensor[Float32]*2], TupleShape(NoShape, (8, 3, 224, 224), (16, 3, 3, 3))>, <Int64, NoShape>) -> (<Tensor[Float32], (16, 3, 3, 3)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/conv1-Conv2d)
+  %151([CNode]212) = RealInner(%150)
+      : (<Tensor[Float32], (16, 3, 3, 3)>) -> (<Tensor[Float32], (16, 3, 3, 3)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/conv1-Conv2d)
+  %152([CNode]213) = %137(%151)
+      : (<Tensor[Float32], (16, 3, 3, 3)>) -> (<Tuple[Object:EnvType,Tensor[Float32],UMonad], TupleShape(NoShape, (16, 3, 3, 3), NoShape)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  %153([CNode]214) = TupleGetItem(%152, I64(1))
+      : (<Tuple[Object:EnvType,Tensor[Float32],UMonad], TupleShape(NoShape, (16, 3, 3, 3), NoShape)>, <Int64, NoShape>) -> (<Tensor[Float32], (16, 3, 3, 3)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  %154([CNode]215) = RealInner(%153)
+      : (<Tensor[Float32], (16, 3, 3, 3)>) -> (<Tensor[Float32], (16, 3, 3, 3)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  %155([CNode]216) = EnvironSet(%135, %136, %154)
+      : (<Object:EnvType, NoShape>, <Object:SymbolicKey, NoShape>, <Tensor[Float32], (16, 3, 3, 3)>) -> (<Object:EnvType, NoShape>)
+      #scope: (Default)
+  %156([CNode]217) = embed(%para5_fc1.weight)
+      : (<Ref[Tensor[Float32]], (128, 100352)>) -> (<Object:SymbolicKey, NoShape>)
+      #scope: (Default)
+  %157([CNode]218) = $(3_construct.WithLossCell.33):TupleGetItem(%43, I64(1))
+      : (<Tuple[Tensor[Float32],Func], TupleShape((128, 100352), NoShape)>, <Int64, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  %158([CNode]219) = TupleGetItem(%109, I64(2))
+      : (<Tuple[Object:EnvType,Tensor[Float32]*2], TupleShape(NoShape, (8, 100352), (128, 100352))>, <Int64, NoShape>) -> (<Tensor[Float32], (128, 100352)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/fc2-Dense)
+  %159([CNode]220) = RealInner(%158)
+      : (<Tensor[Float32], (128, 100352)>) -> (<Tensor[Float32], (128, 100352)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/fc2-Dense)
+  %160([CNode]221) = %157(%159)
+      : (<Tensor[Float32], (128, 100352)>) -> (<Tuple[Object:EnvType,Tensor[Float32],UMonad], TupleShape(NoShape, (128, 100352), NoShape)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  %161([CNode]222) = TupleGetItem(%160, I64(1))
+      : (<Tuple[Object:EnvType,Tensor[Float32],UMonad], TupleShape(NoShape, (128, 100352), NoShape)>, <Int64, NoShape>) -> (<Tensor[Float32], (128, 100352)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  %162([CNode]223) = RealInner(%161)
+      : (<Tensor[Float32], (128, 100352)>) -> (<Tensor[Float32], (128, 100352)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  %163([CNode]224) = EnvironSet(%155, %156, %162)
+      : (<Object:EnvType, NoShape>, <Object:SymbolicKey, NoShape>, <Tensor[Float32], (128, 100352)>) -> (<Object:EnvType, NoShape>)
+      #scope: (Default)
+  %164([CNode]225) = embed(%para8_fc2.bias)
+      : (<Ref[Tensor[Float32]], (5)>) -> (<Object:SymbolicKey, NoShape>)
+      #scope: (Default)
+  %165([CNode]226) = $(3_construct.WithLossCell.33):TupleGetItem(%61, I64(1))
+      : (<Tuple[Tensor[Float32],Func], TupleShape((5), NoShape)>, <Int64, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/fc2-Dense)
+  %166([CNode]227) = TupleGetItem(%97, I64(2))
+      : (<Tuple[Object:EnvType,Tensor[Float32]*2], TupleShape(NoShape, (8, 5), (5))>, <Int64, NoShape>) -> (<Tensor[Float32], (5)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/fc2-Dense)
+  %167([CNode]228) = RealInner(%166)
+      : (<Tensor[Float32], (5)>) -> (<Tensor[Float32], (5)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/fc2-Dense)
+  %168([CNode]229) = %165(%167)
+      : (<Tensor[Float32], (5)>) -> (<Tuple[Object:EnvType,Tensor[Float32],UMonad], TupleShape(NoShape, (5), NoShape)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/fc2-Dense)
+  %169([CNode]230) = TupleGetItem(%168, I64(1))
+      : (<Tuple[Object:EnvType,Tensor[Float32],UMonad], TupleShape(NoShape, (5), NoShape)>, <Int64, NoShape>) -> (<Tensor[Float32], (5)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/fc2-Dense)
+  %170([CNode]231) = RealInner(%169)
+      : (<Tensor[Float32], (5)>) -> (<Tensor[Float32], (5)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/fc2-Dense)
+  %171([CNode]232) = EnvironSet(%163, %164, %170)
+      : (<Object:EnvType, NoShape>, <Object:SymbolicKey, NoShape>, <Tensor[Float32], (5)>) -> (<Object:EnvType, NoShape>)
+      #scope: (Default)
+  %172([CNode]233) = embed(%para6_fc1.bias)
+      : (<Ref[Tensor[Float32]], (128)>) -> (<Object:SymbolicKey, NoShape>)
+      #scope: (Default)
+  %173([CNode]234) = $(3_construct.WithLossCell.33):TupleGetItem(%48, I64(1))
+      : (<Tuple[Tensor[Float32],Func], TupleShape((128), NoShape)>, <Int64, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/fc2-Dense)
+  %174([CNode]235) = TupleGetItem(%106, I64(2))
+      : (<Tuple[Object:EnvType,Tensor[Float32]*2], TupleShape(NoShape, (8, 128), (128))>, <Int64, NoShape>) -> (<Tensor[Float32], (128)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/fc2-Dense)
+  %175([CNode]236) = RealInner(%174)
+      : (<Tensor[Float32], (128)>) -> (<Tensor[Float32], (128)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/fc2-Dense)
+  %176([CNode]237) = %173(%175)
+      : (<Tensor[Float32], (128)>) -> (<Tuple[Object:EnvType,Tensor[Float32],UMonad], TupleShape(NoShape, (128), NoShape)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/fc2-Dense)
+  %177([CNode]238) = TupleGetItem(%176, I64(1))
+      : (<Tuple[Object:EnvType,Tensor[Float32],UMonad], TupleShape(NoShape, (128), NoShape)>, <Int64, NoShape>) -> (<Tensor[Float32], (128)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/fc2-Dense)
+  %178([CNode]239) = RealInner(%177)
+      : (<Tensor[Float32], (128)>) -> (<Tensor[Float32], (128)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/fc2-Dense)
+  %179([CNode]240) = EnvironSet(%171, %172, %178)
+      : (<Object:EnvType, NoShape>, <Object:SymbolicKey, NoShape>, <Tensor[Float32], (128)>) -> (<Object:EnvType, NoShape>)
+      #scope: (Default)
+  %180([CNode]241) = $(3_construct.WithLossCell.33):TupleGetItem(%5, I64(1))
+      : (<Tuple[Tuple[Tensor[Float32]],Func], TupleShape(TupleShape((8, 3, 224, 224)), NoShape)>, <Int64, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  %181([CNode]242) = $(3_construct.WithLossCell.33):TupleGetItem(%15, I64(1))
+      : (<Tuple[Tensor[Float64],Func], TupleShape((-2), NoShape)>, <Int64, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  %182([CNode]243) = $(3_construct.WithLossCell.33):TupleGetItem(%18, I64(1))
+      : (<Tuple[Func*2], TupleShape(NoShape, NoShape)>, <Int64, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  %183([CNode]244) = $(3_construct.WithLossCell.33):TupleGetItem(%20, I64(1))
+      : (<Tuple[Tensor[Float32],Func], TupleShape((8, 3, 224, 224), NoShape)>, <Int64, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  %184([CNode]245) = TupleGetItem(%149, I64(1))
+      : (<Tuple[Object:EnvType,Tensor[Float32]*2], TupleShape(NoShape, (8, 3, 224, 224), (16, 3, 3, 3))>, <Int64, NoShape>) -> (<Tensor[Float32], (8, 3, 224, 224)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/conv1-Conv2d)
+  %185([CNode]246) = RealInner(%184)
+      : (<Tensor[Float32], (8, 3, 224, 224)>) -> (<Tensor[Float32], (8, 3, 224, 224)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/conv1-Conv2d)
+  %186([CNode]247) = %183(%185)
+      : (<Tensor[Float32], (8, 3, 224, 224)>) -> (<Tuple[Object:EnvType,Tensor[Float32]], TupleShape(NoShape, (8, 3, 224, 224))>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  %187([CNode]248) = TupleGetItem(%186, I64(0))
+      : (<Tuple[Object:EnvType,Tensor[Float32]], TupleShape(NoShape, (8, 3, 224, 224))>, <Int64, NoShape>) -> (<Object:EnvType, NoShape>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+
+#------------------------> 1
+  %188([CNode]249) = %182(%187)
+      : (<Object:EnvType, NoShape>) -> (<null>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  %189([CNode]250) = TupleGetItem(%188, I64(1))
+      : (<null>, <null>) -> (<null>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  %190([CNode]251) = RealInner(%189)
+      : (<null>) -> (<null>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  %191([CNode]252) = %181(%190)
+      : (<null>) -> (<null>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  %192([CNode]253) = TupleGetItem(%191, I64(3))
+      : (<null>, <null>) -> (<null>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  %193([CNode]254) = %180(%192)
+      : (<null>) -> (<null>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  %194([CNode]255) = TupleGetItem(%193, I64(1))
+      : (<null>, <null>) -> (<null>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  %195([CNode]256) = RealInner(%194)
+      : (<null>) -> (<null>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  %196([CNode]257) = TupleGetItem(%186, I64(1))
+      : (<Tuple[Object:EnvType,Tensor[Float32]], TupleShape(NoShape, (8, 3, 224, 224))>, <null>) -> (<null>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  %197([CNode]258) = RealInner(%196)
+      : (<null>) -> (<null>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  %198([CNode]259) = HyperMapPy-hyper_map[add_backward]{fn_leaf=MultitypeFuncGraph-add_backward{(UMonad, UMonad), (Number, Number), (CSRTensor, CSRTensor), (EnvType, EnvType), (NoneType, NoneType), (Tensor, Tensor), (IOMonad, IOMonad), (RowTensor, Tensor), (COOTensor, COOTensor), (CSRTensor, Tuple), (Tuple, CSRTensor), (COOTensor, Tuple), (Tuple, COOTensor), (MapTensor, MapTensor)}}(%195, %197)
+      : (<null>, <null>) -> (<null>)
+      #scope: (Gradients/Default)
+  %199([CNode]260) = TupleGetItem(%91, I64(2))
+      : (<Tuple[Object:EnvType,Tensor[Float32],Tensor[Int32]], TupleShape(NoShape, (8, 5), (8))>, <null>) -> (<null>)
+      #scope: (Default/network-WithLossCell/_loss_fn-SoftmaxCrossEntropyWithLogits)
+  %200([CNode]261) = RealInner(%199)
+      : (<null>) -> (<null>)
+      #scope: (Default/network-WithLossCell/_loss_fn-SoftmaxCrossEntropyWithLogits)
+  %201([CNode]262) = TupleGetItem(%152, I64(2))
+      : (<Tuple[Object:EnvType,Tensor[Float32],UMonad], TupleShape(NoShape, (16, 3, 3, 3), NoShape)>, <null>) -> (<null>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  %202([CNode]263) = TupleGetItem(%124, I64(2))
+      : (<Tuple[Object:EnvType,Tensor[Float32],UMonad], TupleShape(NoShape, (32, 16, 3, 3), NoShape)>, <null>) -> (<null>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  %203([CNode]264) = HyperMapPy-hyper_map[add_backward]{fn_leaf=MultitypeFuncGraph-add_backward{(UMonad, UMonad), (Number, Number), (CSRTensor, CSRTensor), (EnvType, EnvType), (NoneType, NoneType), (Tensor, Tensor), (IOMonad, IOMonad), (RowTensor, Tensor), (COOTensor, COOTensor), (CSRTensor, Tuple), (Tuple, CSRTensor), (COOTensor, Tuple), (Tuple, COOTensor), (MapTensor, MapTensor)}}(%201, %202)
+      : (<null>, <null>) -> (<null>)
+      #scope: (Gradients/Default)
+  %204([CNode]265) = TupleGetItem(%160, I64(2))
+      : (<Tuple[Object:EnvType,Tensor[Float32],UMonad], TupleShape(NoShape, (128, 100352), NoShape)>, <null>) -> (<null>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  %205([CNode]266) = HyperMapPy-hyper_map[add_backward]{fn_leaf=MultitypeFuncGraph-add_backward{(UMonad, UMonad), (Number, Number), (CSRTensor, CSRTensor), (EnvType, EnvType), (NoneType, NoneType), (Tensor, Tensor), (IOMonad, IOMonad), (RowTensor, Tensor), (COOTensor, COOTensor), (CSRTensor, Tuple), (Tuple, CSRTensor), (COOTensor, Tuple), (Tuple, COOTensor), (MapTensor, MapTensor)}}(%203, %204)
+      : (<null>, <null>) -> (<null>)
+      #scope: (Gradients/Default)
+  %206([CNode]267) = TupleGetItem(%176, I64(2))
+      : (<Tuple[Object:EnvType,Tensor[Float32],UMonad], TupleShape(NoShape, (128), NoShape)>, <null>) -> (<null>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/fc2-Dense)
+  %207([CNode]268) = HyperMapPy-hyper_map[add_backward]{fn_leaf=MultitypeFuncGraph-add_backward{(UMonad, UMonad), (Number, Number), (CSRTensor, CSRTensor), (EnvType, EnvType), (NoneType, NoneType), (Tensor, Tensor), (IOMonad, IOMonad), (RowTensor, Tensor), (COOTensor, COOTensor), (CSRTensor, Tuple), (Tuple, CSRTensor), (COOTensor, Tuple), (Tuple, COOTensor), (MapTensor, MapTensor)}}(%205, %206)
+      : (<null>, <null>) -> (<null>)
+      #scope: (Gradients/Default)
+  %208([CNode]269) = TupleGetItem(%132, I64(2))
+      : (<Tuple[Object:EnvType,Tensor[Float32],UMonad], TupleShape(NoShape, (5, 128), NoShape)>, <null>) -> (<null>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  %209([CNode]270) = HyperMapPy-hyper_map[add_backward]{fn_leaf=MultitypeFuncGraph-add_backward{(UMonad, UMonad), (Number, Number), (CSRTensor, CSRTensor), (EnvType, EnvType), (NoneType, NoneType), (Tensor, Tensor), (IOMonad, IOMonad), (RowTensor, Tensor), (COOTensor, COOTensor), (CSRTensor, Tuple), (Tuple, CSRTensor), (COOTensor, Tuple), (Tuple, COOTensor), (MapTensor, MapTensor)}}(%207, %208)
+      : (<null>, <null>) -> (<null>)
+      #scope: (Gradients/Default)
+  %210([CNode]271) = TupleGetItem(%168, I64(2))
+      : (<Tuple[Object:EnvType,Tensor[Float32],UMonad], TupleShape(NoShape, (5), NoShape)>, <null>) -> (<null>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet/fc2-Dense)
+  %211([CNode]272) = HyperMapPy-hyper_map[add_backward]{fn_leaf=MultitypeFuncGraph-add_backward{(UMonad, UMonad), (Number, Number), (CSRTensor, CSRTensor), (EnvType, EnvType), (NoneType, NoneType), (Tensor, Tensor), (IOMonad, IOMonad), (RowTensor, Tensor), (COOTensor, COOTensor), (CSRTensor, Tuple), (Tuple, CSRTensor), (COOTensor, Tuple), (Tuple, COOTensor), (MapTensor, MapTensor)}}(%209, %210)
+      : (<null>, <null>) -> (<null>)
+      #scope: (Gradients/Default)
+  %212([CNode]273) = ZerosLike-zeros_like(%para-1_io)
+      : (<IOMonad, NoShape>) -> (<null>)
+      #scope: (Default)
+  %213([CNode]274) = MakeTuple(%179, %198, %200, %211, %212)
+      : (<Object:EnvType, NoShape>, <null>, <null>, <null>, <null>) -> (<null>)
+      #scope: (Default)
+  Return(%213)
+      : (<null>)
+      #scope: (Default)
+}
+# Order:
+#   1: @?3_construct.WithLossCell.28:[CNode]275{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: [CNode]276}
+#   2: @?3_construct.WithLossCell.28:[CNode]277{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: [CNode]143}
+#   3: @?3_construct.WithLossCell.28:[CNode]278{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: [CNode]140}
+#   4: @?3_construct.WithLossCell.28:[CNode]279{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: [CNode]137}
+#   5: @?3_construct.WithLossCell.28:[CNode]280{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: [CNode]134}
+#   6: @?3_construct.WithLossCell.28:[CNode]281{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: [CNode]130}
+#   7: @?3_construct.WithLossCell.28:[CNode]282{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: [CNode]126}
+#   8: @?3_construct.WithLossCell.28:[CNode]283{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: [CNode]123}
+#   9: @?3_construct.WithLossCell.28:[CNode]284{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: [CNode]121}
+#  10: @?3_construct.WithLossCell.28:[CNode]285{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: [CNode]118}
+#  11: @?3_construct.WithLossCell.28:[CNode]286{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: [CNode]115}
+#  12: @?3_construct.WithLossCell.28:[CNode]287{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: [CNode]112}
+#  13: @?3_construct.WithLossCell.28:[CNode]288{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: [CNode]109}
+#  14: @?3_construct.WithLossCell.28:[CNode]289{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: [CNode]106}
+#  15: @?3_construct.WithLossCell.28:[CNode]290{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: [CNode]103}
+#  16: @?3_construct.WithLossCell.28:[CNode]291{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: [CNode]100}
+#  17: @?3_construct.WithLossCell.28:[CNode]292{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: [CNode]96}
+#  18: @?3_construct.WithLossCell.28:[CNode]293{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: [CNode]93}
+#  19: @?3_construct.WithLossCell.28:[CNode]294{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: [CNode]90}
+#  20: @?3_construct.WithLossCell.28:[CNode]295{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: [CNode]87}
+#  21: @?3_construct.WithLossCell.28:[CNode]296{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: [CNode]84}
+#  22: @?3_construct.WithLossCell.28:[CNode]297{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: [CNode]81}
+#  23: @?3_construct.WithLossCell.28:[CNode]298{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: [CNode]80}
+#  24: @?3_construct.WithLossCell.28:[CNode]299{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: [CNode]78}
+#  25: @?3_construct.WithLossCell.28:[CNode]300{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: [CNode]76}
+#  26: @?3_construct.WithLossCell.28:[CNode]301{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: [CNode]74}
+#  27: @?3_construct.WithLossCell.28:[CNode]302{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: [CNode]71}
+#  28: @?3_construct.WithLossCell.28:[CNode]303{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: [CNode]70}
+#  29: @?3_construct.WithLossCell.28:[CNode]304{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: [CNode]69}
+#  30: @?3_construct.WithLossCell.28:[CNode]305{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: [CNode]68}
+#  31: @?3_construct.WithLossCell.28:[CNode]306{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: [CNode]65}
+#  32: @?3_construct.WithLossCell.28:[CNode]307{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: [CNode]63}
+#  33: @?3_construct.WithLossCell.28:[CNode]308{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: [CNode]60}
+#  34: @?3_construct.WithLossCell.28:[CNode]309{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: [CNode]58}
+#  35: @?3_construct.WithLossCell.28:[CNode]310{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: ValueNode<FuncGraph> 72_construct.CurrencyNet.22}
+#  36: @?3_construct.WithLossCell.28:[CNode]311{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: ValueNode<FuncGraph> 76_construct.CurrencyNet.23}
+#  37: @?3_construct.WithLossCell.28:[CNode]312{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: ValueNode<MakeTupleGradient> MetaFuncGraph-make_tuple_gradient.313}
+#  38: @?3_construct.WithLossCell.28:[CNode]314{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: ValueNode<FuncGraph> UpdateState.124}
+#  39: @?3_construct.WithLossCell.28:[CNode]315{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: ValueNode<FuncGraph> UpdateState.141}
+#  40: @?3_construct.WithLossCell.28:[CNode]316{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: ValueNode<FuncGraph> Flatten.91}
+#  41: @?3_construct.WithLossCell.28:[CNode]317{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: ValueNode<FuncGraph> MaxPool.79}
+#  42: @?3_construct.WithLossCell.28:[CNode]318{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: ValueNode<FuncGraph> MaxPool.88}
+#  43: @?3_construct.WithLossCell.28:[CNode]319{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: ValueNode<FuncGraph> Load.101}
+#  44: @?3_construct.WithLossCell.28:[CNode]320{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: ValueNode<FuncGraph> BiasAdd.104}
+#  45: @?3_construct.WithLossCell.28:[CNode]321{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: ValueNode<FuncGraph> Load.116}
+#  46: @?3_construct.WithLossCell.28:[CNode]322{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: ValueNode<FuncGraph> BiasAdd.119}
+#  47: @?3_construct.WithLossCell.28:[CNode]323{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: ValueNode<FuncGraph> Load.94}
+#  48: @?3_construct.WithLossCell.28:[CNode]324{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: ValueNode<FuncGraph> MatMul.97}
+#  49: @?3_construct.WithLossCell.28:[CNode]325{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: ValueNode<FuncGraph> ReLU.77}
+#  50: @?3_construct.WithLossCell.28:[CNode]326{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: ValueNode<FuncGraph> ReLU.85}
+#  51: @?3_construct.WithLossCell.28:[CNode]327{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: ValueNode<FuncGraph> Load.72}
+#  52: @?3_construct.WithLossCell.28:[CNode]328{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: ValueNode<FuncGraph> Conv2D.75}
+#  53: @?3_construct.WithLossCell.28:[CNode]329{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: ValueNode<FuncGraph> Load.110}
+#  54: @?3_construct.WithLossCell.28:[CNode]330{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: ValueNode<FuncGraph> MatMul.113}
+#  55: @?3_construct.WithLossCell.28:[CNode]331{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: ValueNode<FuncGraph> ReLU.107}
+#  56: @?3_construct.WithLossCell.28:[CNode]332{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: ValueNode<FuncGraph> Load.55}
+#  57: @?3_construct.WithLossCell.28:[CNode]333{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: ValueNode<FuncGraph> Conv2D.82}
+#  58: @?3_construct.WithLossCell.28:[CNode]334{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: ValueNode<StringImm> Float32}
+#  59: @?3_construct.WithLossCell.28:[CNode]335{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: ValueNode<FuncGraph> SparseSoftmaxCrossEntropyWithLogits.131}
+#  60: @?3_construct.WithLossCell.28:[CNode]336{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: ValueNode<StringImm> x.dtype != np.float32}
+#  61: @?3_construct.WithLossCell.28:[CNode]337{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: ValueNode<PyExecuteGradient> MetaFuncGraph-PyExecuteGradient.338}
+#  62: @?3_construct.WithLossCell.28:[CNode]339{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: ValueNode<FuncGraph> Depend.127}
+#  63: @?3_construct.WithLossCell.28:[CNode]340{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: ValueNode<FuncGraph> UpdateState.66}
+#  64: @?3_construct.WithLossCell.28:[CNode]341{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: ValueNode<FuncGraph> UpdateState.61}
+#  65: @?3_construct.WithLossCell.28:[CNode]342{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: ValueNode<MakeTupleGradient> MetaFuncGraph-make_tuple_gradient.313}
+#  66: @?3_construct.WithLossCell.28:[CNode]343{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: ValueNode<ValueTuple> (x)}
+#  67: @?3_construct.WithLossCell.28:[CNode]344{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: ValueNode<FuncGraph> Switch.345}
+#  68: @?3_construct.WithLossCell.28:[CNode]346{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: ValueNode<ValueTuple> (8, 3, 224, 224)}
+#  69: @?3_construct.WithLossCell.28:[CNode]347{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: ValueNode<StringImm> 输入数据形状:}
+#  70: @?3_construct.WithLossCell.28:[CNode]348{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: ValueNode<FuncGraph> Print.59}
+#  71: @?3_construct.WithLossCell.28:[CNode]349{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: ValueNode<StringImm> 输入数据类型:}
+#  72: @?3_construct.WithLossCell.28:[CNode]350{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: ValueNode<FuncGraph> Print.64}
+#  73: @?3_construct.WithLossCell.28:[CNode]351{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: ValueNode<FuncGraph> Depend.144}
+#  74: @?3_construct.WithLossCell.28:[CNode]352{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: ValueNode<FuncGraph> UpdateState.135}
+#  75: @?3_construct.WithLossCell.28:[CNode]353{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: ValueNode<FuncGraph> Depend.138}
+#  76: @?3_construct.WithLossCell.28:[CNode]273{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: io}
+#  77: @?3_construct.WithLossCell.28:[CNode]354{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: u}
+#  78: @?3_construct.WithLossCell.28:[CNode]355{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: label}
+#  79: @?3_construct.WithLossCell.28:[CNode]356{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: data}
+#  80: @?3_construct.WithLossCell.28:[CNode]357{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: fc1.bias}
+#  81: @?3_construct.WithLossCell.28:[CNode]358{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: fc2.bias}
+#  82: @?3_construct.WithLossCell.28:[CNode]359{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: fc1.weight}
+#  83: @?3_construct.WithLossCell.28:[CNode]360{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: conv1.weight}
+#  84: @?3_construct.WithLossCell.28:[CNode]361{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: fc2.weight}
+#  85: @?3_construct.WithLossCell.28:[CNode]362{[0]: ValueNode<ZerosLike> MetaFuncGraph-zeros_like.24, [1]: conv2.weight}
+#  86: @?3_construct.WithLossCell.28:[CNode]363{[0]: ValueNode<Primitive> Return, [1]: [CNode]274}
+
+
+subgraph attr:
+subgraph instance: ?Switch.30 : 0000021CF76A42F0
+# In file C:\Users\14642\currency_env\lib\site-packages\mindspore\ops\_grad\grad_implementations.py:152/def bprop_switch(cond, tb, fb, out, dout):/
+subgraph @?Switch.30 parent: [subgraph @3_construct.WithLossCell.33](%para19_) {
+  %1([CNode]364) = EnvironCreate()
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  %2([CNode]365) = MakeTuple(%1)
+      : (<Object:EnvType, NoShape>) -> (<Tuple[Object:EnvType], TupleShape(NoShape)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  %3(out) = $(3_construct.WithLossCell.33):MakeTupleGradient-make_tuple_gradient(%para-1_data)
+      : (<Tensor[Float32], (8, 3, 224, 224)>) -> (<Tuple[Tuple[Tensor[Float32]],Func], TupleShape(TupleShape((8, 3, 224, 224)), NoShape)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+      # In file C:\Users\14642\currency_recognition\src\model.py:32/        if x.dtype != np.float32:/
+  %4([CNode]58) = $(3_construct.WithLossCell.33):TupleGetItem(%3, I64(0))
+      : (<Tuple[Tuple[Tensor[Float32]],Func], TupleShape(TupleShape((8, 3, 224, 224)), NoShape)>, <Int64, NoShape>) -> (<Tuple[Tensor[Float32]], TupleShape((8, 3, 224, 224))>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  %5(out) = $(3_construct.WithLossCell.33):call @Print.59("输入数据形状:", (I64(8), I64(3), I64(224), I64(224)), %para-1_io)
+      : (<String, NoShape>, <Tuple[Int64*4], TupleShape(NoShape, NoShape, NoShape, NoShape)>, <IOMonad, NoShape>) -> (<Tuple[Tensor[Int32],Func], TupleShape((1), NoShape)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+      # In file C:\Users\14642\currency_recognition\src\model.py:28/        self.print_op("输入数据形状:", x.shape)/
+  %6([CNode]60) = $(3_construct.WithLossCell.33):TupleGetItem(%5, I64(0))
+      : (<Tuple[Tensor[Int32],Func], TupleShape((1), NoShape)>, <Int64, NoShape>) -> (<Tensor[Int32], (1)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  %7([CNode]62) = $(3_construct.WithLossCell.33):call @UpdateState.61(%para-1_io, %6)
+      : (<IOMonad, NoShape>, <Tensor[Int32], (1)>) -> (<Tuple[IOMonad,Func], TupleShape(NoShape, NoShape)>)
+      #scope: (Default/network-WithLossCell)
+  %8([CNode]63) = $(3_construct.WithLossCell.33):TupleGetItem(%7, I64(0))
+      : (<Tuple[IOMonad,Func], TupleShape(NoShape, NoShape)>, <Int64, NoShape>) -> (<IOMonad, NoShape>)
+      #scope: (Default/network-WithLossCell)
+  %9(out) = $(3_construct.WithLossCell.33):call @Print.64("输入数据类型:", "Float32", %8)
+      : (<String, NoShape>, <String, NoShape>, <IOMonad, NoShape>) -> (<Tuple[Tensor[Int32],Func], TupleShape((1), NoShape)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+      # In file C:\Users\14642\currency_recognition\src\model.py:29/        self.print_op("输入数据类型:", x.dtype)/
+  %10([CNode]65) = $(3_construct.WithLossCell.33):TupleGetItem(%9, I64(0))
+      : (<Tuple[Tensor[Int32],Func], TupleShape((1), NoShape)>, <Int64, NoShape>) -> (<Tensor[Int32], (1)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  %11([CNode]67) = $(3_construct.WithLossCell.33):call @UpdateState.66(%8, %10)
+      : (<IOMonad, NoShape>, <Tensor[Int32], (1)>) -> (<Tuple[IOMonad,Func], TupleShape(NoShape, NoShape)>)
+      #scope: (Default/network-WithLossCell)
+  %12([CNode]68) = $(3_construct.WithLossCell.33):TupleGetItem(%11, I64(0))
+      : (<Tuple[IOMonad,Func], TupleShape(NoShape, NoShape)>, <Int64, NoShape>) -> (<IOMonad, NoShape>)
+      #scope: (Default/network-WithLossCell)
+  %13(out) = $(3_construct.WithLossCell.33):PyExecuteGradient-PyExecuteGradient("x.dtype != np.float32", ("x"), %4, %12)
+      : (<String, NoShape>, <Tuple[String], TupleShape(NoShape)>, <Tuple[Tensor[Float32]], TupleShape((8, 3, 224, 224))>, <IOMonad, NoShape>) -> (<Tuple[Tensor[Float64],Func], TupleShape((-2), NoShape)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+      # In file C:\Users\14642\currency_recognition\src\model.py:32/        if x.dtype != np.float32:/
+  %14([CNode]69) = $(3_construct.WithLossCell.33):TupleGetItem(%13, I64(0))
+      : (<Tuple[Tensor[Float64],Func], TupleShape((-2), NoShape)>, <Int64, NoShape>) -> (<Tensor[Float64], (-2)>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+
+#------------------------> 2
+  %15(366) = S-Prim-zeros_like(%14)
+      : (<Tensor[Float64], (-2)>) -> (<null>)
+      #scope: (Gradients/Default/network-WithLossCell/_backbone-CurrencyNet/gradSwitch)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\ops\_grad\grad_implementations.py:154/    return C.zeros_like(cond), F.switch(cond, dout, C.zeros_like(tb)), \/
+  %16(367) = S-Prim-zeros_like(call @72_construct.CurrencyNet.22)
+      : (<Func, NoShape>) -> (<null>)
+      #scope: (Gradients/Default/network-WithLossCell/_backbone-CurrencyNet/gradSwitch)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\ops\_grad\grad_implementations.py:154/    return C.zeros_like(cond), F.switch(cond, dout, C.zeros_like(tb)), \/
+  %17(368) = S-Prim-Switch(%14, %para19_out, %16)
+      : (<Tensor[Float64], (-2)>, <Object:EnvType, NoShape>, <null>) -> (<null>)
+      #scope: (Gradients/Default/network-WithLossCell/_backbone-CurrencyNet/gradSwitch)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\ops\_grad\grad_implementations.py:154/    return C.zeros_like(cond), F.switch(cond, dout, C.zeros_like(tb)), \/
+  %18(369) = S-Prim-zeros_like(call @76_construct.CurrencyNet.23)
+      : (<Func, NoShape>) -> (<null>)
+      #scope: (Gradients/Default/network-WithLossCell/_backbone-CurrencyNet/gradSwitch)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\ops\_grad\grad_implementations.py:155/           F.switch(cond, C.zeros_like(fb), dout)/
+  %19(370) = S-Prim-Switch(%14, %18, %para19_out)
+      : (<Tensor[Float64], (-2)>, <null>, <Object:EnvType, NoShape>) -> (<null>)
+      #scope: (Gradients/Default/network-WithLossCell/_backbone-CurrencyNet/gradSwitch)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\ops\_grad\grad_implementations.py:155/           F.switch(cond, C.zeros_like(fb), dout)/
+  %20(371) = S-Prim-MakeTuple(%15, %17, %19)
+      : (<null>, <null>, <null>) -> (<null>)
+      #scope: (Gradients/Default/network-WithLossCell/_backbone-CurrencyNet/gradSwitch)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\ops\_grad\grad_implementations.py:154/    return C.zeros_like(cond), F.switch(cond, dout, C.zeros_like(tb)), \/
+  %21([CNode]372) = TupleAdd-tuple_add(%2, %20)
+      : (<Tuple[Object:EnvType], TupleShape(NoShape)>, <null>) -> (<null>)
+      #scope: (Default/network-WithLossCell/_backbone-CurrencyNet)
+  Return(%21)
+      : (<null>)
+      #scope: (Gradients/Default/network-WithLossCell/_backbone-CurrencyNet/gradSwitch)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\ops\_grad\grad_implementations.py:154/    return C.zeros_like(cond), F.switch(cond, dout, C.zeros_like(tb)), \/
+}
+# Order:
+#   1: @Switch.373:[CNode]374{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> CommonOPS: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> MakeTuple}
+#   2: @Switch.373:[CNode]375{[0]: [CNode]374, [1]: cond}
+#   3: @?Switch.30:366{[0]: ValueNode<DoSignaturePrimitive> S-Prim-zeros_like, [1]: [CNode]69}
+#   4: @Switch.373:[CNode]376{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> CommonOPS: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> MakeTuple}
+#   5: @Switch.373:[CNode]377{[0]: [CNode]376, [1]: tb}
+#   6: @?Switch.30:367{[0]: ValueNode<DoSignaturePrimitive> S-Prim-zeros_like, [1]: ValueNode<FuncGraph> 72_construct.CurrencyNet.22}
+#   7: @Switch.373:[CNode]378{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> CommonOPS: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> MakeTuple}
+#   8: @Switch.373:[CNode]379{[0]: [CNode]378, [1]: cond, [2]: dout, [3]: 367}
+#   9: @?Switch.30:368{[0]: ValueNode<DoSignaturePrimitive> S-Prim-Switch, [1]: [CNode]69, [2]: out, [3]: 367}
+#  10: @Switch.373:[CNode]380{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> CommonOPS: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> MakeTuple}
+#  11: @Switch.373:[CNode]381{[0]: [CNode]380, [1]: fb}
+#  12: @?Switch.30:369{[0]: ValueNode<DoSignaturePrimitive> S-Prim-zeros_like, [1]: ValueNode<FuncGraph> 76_construct.CurrencyNet.23}
+#  13: @Switch.373:[CNode]382{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> CommonOPS: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> MakeTuple}
+#  14: @Switch.373:[CNode]383{[0]: [CNode]382, [1]: cond, [2]: 369, [3]: dout}
+#  15: @?Switch.30:370{[0]: ValueNode<DoSignaturePrimitive> S-Prim-Switch, [1]: [CNode]69, [2]: 369, [3]: out}
+#  16: @?Switch.30:371{[0]: ValueNode<DoSignaturePrimitive> S-Prim-MakeTuple, [1]: 366, [2]: 368, [3]: 370}
+#  17: @?Switch.30:384{[0]: ValueNode<Primitive> Return, [1]: [CNode]372}
+
+
+subgraph attr:
+core : 1
+spec_param : 1
+subgraph instance: hyper_map.31 : 0000021CFA793C60
+# In file C:\Users\14642\currency_env\lib\site-packages\mindspore\ops\_grad\grad_implementations.py:154/    return C.zeros_like(cond), F.switch(cond, dout, C.zeros_like(tb)), \/
+subgraph @hyper_map.31(%para20_) {
+
+#------------------------> 3
+  %1(366) = MultitypeFuncGraph-zeros_like_leaf{(COOTensor), (Number), (CSRTensor), (Func), (Bool), (Tensor), (MapTensor), (TypeType), (NoneType), (RefKeyType), (ProblemType), (Dictionary), (Keyword), (UMonad), (IOMonad), (EnvType)}(%para20_32)
+      : (<Tensor[Float64], (-2)>) -> (<null>)
+      #scope: (Gradients/Default/network-WithLossCell/_backbone-CurrencyNet/gradSwitch)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\ops\_grad\grad_implementations.py:154/    return C.zeros_like(cond), F.switch(cond, dout, C.zeros_like(tb)), \/
+  Return(%1)
+      : (<null>)
+      #scope: (Gradients/Default/network-WithLossCell/_backbone-CurrencyNet/gradSwitch)
+      # In file C:\Users\14642\currency_env\lib\site-packages\mindspore\ops\_grad\grad_implementations.py:154/    return C.zeros_like(cond), F.switch(cond, dout, C.zeros_like(tb)), \/
+}
+# Order:
+#   1: @hyper_map.31:366{[0]: ValueNode<MultitypeFuncGraph> MetaFuncGraph-zeros_like_leaf.385, [1]: 32}
+#   2: @hyper_map.31:366{[0]: ValueNode<Primitive> Return, [1]: 366}
+
+
+#===============================================================================
+# num of function graphs in stack: 4/5 (Ignored 1 internal frames).
